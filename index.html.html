@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Computing 9 — Monitoring Test Prep</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--tx:#0f172a;--mut:#475569;--bd:#cbd5e1;--ac:#0369a1;--acb:#0ea5e9;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--grid:rgba(14,165,233,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--card:#111c30;--tx:#e2e8f0;--mut:#94a3b8;--bd:#243552;--ac:#38bdf8;--acb:#38bdf8;--ok:#4ade80;--okb:#06301b;--bad:#f87171;--badb:#3b1010;--grid:rgba(56,189,248,.07)}}
+:root[data-theme="dark"]{--bg:#0b1220;--card:#111c30;--tx:#e2e8f0;--mut:#94a3b8;--bd:#243552;--ac:#38bdf8;--acb:#38bdf8;--ok:#4ade80;--okb:#06301b;--bad:#f87171;--badb:#3b1010;--grid:rgba(56,189,248,.07)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;min-height:100vh}
+code,.mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+code{background:rgba(14,165,233,.14);padding:1px 6px;border-radius:4px;font-size:.92em}
+header{background:#0f172a;color:#e2e8f0;border-bottom:3px solid #0ea5e9;padding:12px 16px}
+.bar{max-width:880px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.logo{font-weight:700;font-size:1.1rem}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:#94a3b8;border:1px solid transparent;border-radius:6px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button.on{background:#1e293b;color:#38bdf8;border-color:#38bdf8}
+nav button:hover{color:#fff}
+main{max-width:880px;margin:20px auto;padding:0 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.3rem}h3{margin:0 0 8px;font-size:1.05rem}
+.mut{color:var(--mut);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.chip,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer}
+.chip.on{border-color:var(--acb);background:rgba(14,165,233,.14);color:var(--ac);font-weight:600}
+.btn.pri{background:#0369a1;border-color:#0369a1;color:#fff;font-weight:600}
+.btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.btn.dng{color:var(--bad);border-color:var(--bad)}
+button:focus-visible{outline:3px solid var(--acb);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:11px 14px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--acb)}
+.opt.sel{border-color:var(--acb);background:rgba(14,165,233,.14)}
+.opt.ok{border-color:var(--ok);background:var(--okb);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--badb);color:var(--bad)}
+.prog{height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acb)}
+.top{display:flex;justify-content:space-between;margin-bottom:8px;font-size:.92rem}
+.exp{border-left:4px solid var(--acb);background:rgba(14,165,233,.08);padding:10px 14px;margin-top:12px;border-radius:0 8px 8px 0;font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;border:1px solid var(--bd);border-radius:5px;padding:1px 8px;margin-bottom:8px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row b{width:150px;flex:none;font-size:.92rem}
+.row .prog{flex:1;height:14px}
+.row span{width:90px;text-align:right;flex:none}
+.big{font-size:2.6rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--bd)}
+.wrong{color:var(--bad)}.right{color:var(--ok)}
+.tblw{overflow-x:auto}
+.badge{background:#ef4444;color:#fff;border-radius:10px;padding:0 7px;font-size:.8rem;margin-left:4px}
+.hud{margin-top:10px;font-size:.9rem;gap:6px 18px;justify-content:flex-start}
+.rk{background:#0369a1;color:#fff;border-radius:6px;padding:1px 10px;font-weight:600}
+.mini{display:inline-block;width:70px;height:6px;background:#334155;border-radius:3px;overflow:hidden}.mini i{display:block;height:100%;background:#38bdf8}
+.inp{width:100%;max-width:340px;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font-size:1rem}
+.msg{margin:8px 0 14px;min-height:1.5em}
+.flame{font-weight:700;color:#d97706;border:1px solid #f59e0b;border-radius:999px;padding:0 10px}
+.flame.g{box-shadow:0 0 10px #f59e0b;animation:pulse 1.2s ease-in-out infinite}.flame.g2{box-shadow:0 0 16px #ef4444;border-color:#ef4444;color:#dc2626}
+@keyframes pulse{50%{box-shadow:0 0 20px #f59e0b}}
+.opt .key{display:inline-block;width:1.6em;color:var(--ac);font-weight:700}.opt.gone{opacity:.35;font-style:italic}
+.toast{position:fixed;left:50%;transform:translateX(-50%);background:#0f172a;color:#e2e8f0;border:1px solid #38bdf8;border-radius:8px;padding:10px 16px;z-index:60;max-width:90vw}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.conf i{position:absolute;top:-14px;width:8px;height:14px;animation:fall linear forwards}
+@keyframes fall{to{top:105%;margin-left:40px}}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ach div{border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center;font-size:.85rem}
+.ach .on{border-color:#f59e0b;background:rgba(245,158,11,.12)}.ach .off{opacity:.45;filter:grayscale(1)}.ach b{display:block}
+@media (prefers-reduced-motion:reduce){.conf{display:none}.flame.g{animation:none}}
+</style></head><body>
+<header><div class="bar"><div class="logo">💻 Computing 9 — Monitoring Test Prep</div>
+<nav id="nav"></nav></div><div class="bar hud" id="hud"></div></header>
+<main id="app"></main>
+<script>
+var DATA=[
+{"id":1,"unit":"9.2 Networks","question":"In a school classroom, all PCs, laptops, and tablets connect directly to a central switch rather than to each other. What network topology is this?","options":["Ring topology","Bus topology","Star topology","Mesh topology"],"answer":2,"explanation":"In a star topology, every device (node) connects directly to a central switch or hub."},
+{"id":2,"unit":"9.2 Networks","question":"Why is a ring network poorly suited for a large school environment?","options":["It requires a central server to route every message","If a single cable is damaged, the entire network loses connectivity","It cannot connect wireless devices like tablets","It uses too many IP addresses"],"answer":1,"explanation":"A ring network connects devices in a single closed loop; one broken cable breaks the circuit for the entire network."},
+{"id":3,"unit":"9.2 Networks","question":"When data is transmitted across a network, it is split into small units called packets. Which information is stored in the packet header?","options":["Only the file size and creation date","Sender IP address, receiver IP address, and packet number","The user’s password and encryption key","Only the MAC address of the switch"],"answer":1,"explanation":"Packet headers store the sender IP address, destination IP address, and packet sequence number so packets can be routed and reassembled in order."},
+{"id":4,"unit":"9.2 Networks","question":"What happens if one packet does not arrive at the destination computer?","options":["The entire file is deleted and the connection closes","The receiving computer guesses the missing data","The receiving computer requests only that specific packet to be resent","The sender restarts the router"],"answer":2,"explanation":"Using packet switching, the receiving device checks packet numbers and requests only the missing packet to be resent."},
+{"id":5,"unit":"9.2 Networks","question":"How does an even parity check detect errors during data transmission?","options":["It counts the total number of 0s and checks if the sum is divisible by 4","It adds an extra bit so the total number of 1s is even; if an odd number of 1s arrives, an error is flagged","It sends the entire message twice and compares both copies","It encrypts the byte before sending it through the firewall"],"answer":1,"explanation":"Even parity sets the parity bit so the total count of 1s is even. If an odd number of 1s is received, data corruption is detected."},
+{"id":6,"unit":"9.2 Networks","question":"A system uses EVEN parity. Which of the following 8-bit bytes received over a network contains a transmission error?","options":["10110010","11100100","10101110","00110000"],"answer":2,"explanation":"10101110 contains five 1s (an odd number), which violates even parity and indicates a transmission error."},
+{"id":7,"unit":"9.2 Networks","question":"Which security measure is best suited for an organization holding sensitive staff and customer financial data across multiple user groups?","options":["Storing passwords in a shared spreadsheet","Two-factor authentication (2FA), a firewall, strong password policies, and encryption","Disabling the router’s packet header checks","Switching from a star topology to a bus topology"],"answer":1,"explanation":"Sensitive financial and personal data requires layered security: 2FA, firewalls, strong passwords, and encryption."},
+{"id":8,"unit":"9.2 Networks","question":"How does machine learning improve network security software when an unusual login occurs (e.g., from an unrecognized location or IP)?","options":["It automatically formats the user’s hard drive","It recognizes the login as suspicious and escalates to 2FA or blocks the IP address","It changes the network topology to a mesh network","It disables encryption to speed up verification"],"answer":1,"explanation":"Machine learning detects anomalies in login behavior and triggers extra verification (2FA) or blocks the suspicious IP."},
+{"id":9,"unit":"9.2 Networks","question":"Which hardware device is required to connect a school’s Local Area Network (LAN) to the internet and direct packets between networks?","options":["Switch","Hub","Router","Repeater"],"answer":2,"explanation":"A router connects different networks (such as a LAN to the internet) and routes data packets between them."},
+{"id":10,"unit":"9.2 Networks","question":"What is the main purpose of a firewall on a network?","options":["To boost Wi-Fi signal strength across thick walls","To monitor and filter incoming and outgoing network traffic based on security rules","To split large files into smaller data packets","To assign parity bits to outgoing bytes"],"answer":1,"explanation":"A firewall acts as a security barrier that inspects and filters network traffic according to predefined security rules."},
+{"id":11,"unit":"9.5 Spreadsheets & Big Data","question":"Which definition best describes ‘Big Data’?","options":["Any spreadsheet file with more than 100 rows","Datasets too large, fast, or complex for traditional database or spreadsheet applications to process","A relational database with at least three linked tables","Backups stored on an external hard drive"],"answer":1,"explanation":"Big Data refers to datasets whose size, speed, or complexity exceeds the processing capacity of traditional spreadsheets and databases."},
+{"id":12,"unit":"9.5 Spreadsheets & Big Data","question":"Which of the following are the ‘5 Vs’ used to categorise Big Data in the textbook?","options":["Volume, Velocity, Variety, Veracity, Value","Version, Variable, Vector, Validation, View","Virtual, Visual, Verified, Volatile, Valid","Volume, Voltage, Velocity, Variety, Visibility"],"answer":0,"explanation":"The 5 Vs of Big Data are Volume, Velocity, Variety, Veracity, and Value."},
+{"id":13,"unit":"9.5 Spreadsheets & Big Data","question":"Why does a Virtual Learning Environment (VLE) attendance log NOT count as Big Data?","options":["It contains sensitive student names","It is structured data that can be easily analysed using standard databases and spreadsheets","It is stored on a local school server","It uses integer data types"],"answer":1,"explanation":"Structured records that fit easily into standard tables and spreadsheets do not require Big Data tools."},
+{"id":14,"unit":"9.5 Spreadsheets & Big Data","question":"Look at this spreadsheet formula: =IF(B32>22.09,\"Very Hot\",\"Mild Temperature\"). What will it output if cell B32 contains 22.09?","options":["Very Hot","Mild Temperature","TRUE","#VALUE!"],"answer":1,"explanation":"The operator > checks if B32 is strictly greater than 22.09. Since 22.09 is equal (not greater), it returns the FALSE output: ‘Mild Temperature’."},
+{"id":15,"unit":"9.5 Spreadsheets & Big Data","question":"Look at this formula: =IF(D33>=16,\"Cloudy Month\",\"Not Cloudy\"). What is the output if cell D33 equals 16?","options":["Cloudy Month","Not Cloudy","16","FALSE"],"answer":0,"explanation":"The operator >= means ‘greater than or equal to’. Since 16 equals 16, the condition is TRUE and outputs ‘Cloudy Month’."},
+{"id":16,"unit":"9.5 Spreadsheets & Big Data","question":"In a traffic spreadsheet model, a student wants to find the highest number of cars in B2:B29 and the lowest number of lorries in D2:D29. Which pair of functions should they use?","options":["=COUNT(B2:B29) and =SUM(D2:D29)","=MAX(B2:B29) and =MIN(D2:D29)","=MIN(B2:B29) and =MAX(D2:D29)","=AVERAGE(B2:B29) and =IF(D2:D29)"],"answer":1,"explanation":"MAX returns the highest value in a cell range, while MIN returns the lowest value."},
+{"id":17,"unit":"9.5 Spreadsheets & Big Data","question":"In a relational database for a school library (Student, Book, Loan tables), what is the role of a Primary Key (such as StudentID)?","options":["It encrypts the student’s home address","It uniquely identifies every single record in a table","It automatically deletes overdue books","It limits text fields to 255 characters"],"answer":1,"explanation":"A Primary Key is a unique identifier ensuring no two records in a table have the same ID."},
+{"id":18,"unit":"9.5 Spreadsheets & Big Data","question":"How are two tables (e.g., Student and Loan) linked together in a relational database?","options":["By using a spreadsheet =IF() formula","By placing the Primary Key of one table into the second table as a Foreign Key","By combining all fields into one giant flat-file table","By setting the field size to 30"],"answer":1,"explanation":"Relationships between database tables are created by linking a Primary Key in one table to a Foreign Key in another."},
+{"id":19,"unit":"9.5 Spreadsheets & Big Data","question":"Why is a parameter query better than creating separate saved queries for every book author in a library database?","options":["It uses less RAM when printing reports","It lets the user type in any author’s name at runtime, so new authors added later can still be searched","It converts text fields into Boolean values","It prevents duplicate primary keys"],"answer":1,"explanation":"Parameter queries prompt the user for search criteria each time they run, making them reusable even as new records are added."},
+{"id":20,"unit":"9.5 Spreadsheets & Big Data","question":"In a database design evaluation, why is setting a bookAuthor field size to 255 characters considered bad practice when 30 characters is enough?","options":["It causes syntax errors in queries","It wastes storage space and memory","It stops the primary key from sorting alphabetically","It turns the database into Big Data"],"answer":1,"explanation":"Allocating a much larger field size than needed wastes unnecessary storage space and memory."}
+];
+var Q=DATA.map(function(d,i){return{id:i,u:d.unit.indexOf('9.2')===0?'N':'S',q:d.question,o:d.options,a:d.answer,e:d.explanation}});
+var UN={N:'Networks (9.2)',S:'Spreadsheets & Databases (9.5)'};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var R=ld('c9r2',[]),M=ld('c9m2',{}),view='tests',cfg={f:'all',m:'practice'},S=null,tm=null,confirmClr=false;
+var P=Object.assign({name:'',xp:0,ds:0,last:'',ach:{},snd:true},ld('c9p',{}));
+var BOTS=[{n:'Azizbek_Dev',xp:540,b:95},{n:'Madina_Py',xp:380,b:90},{n:'Jasur_Net',xp:240,b:85},{n:'Nilufar_Data',xp:160,b:80},{n:'Bobur_Bits',xp:95,b:70},{n:'Dilnoza_Code',xp:40,b:60}];
+var AC=[['boot','🖥️','First Boot','Complete your first test'],['zpl','📡','Zero Packet Loss','100% on Unit 9.2 questions'],['fw','🧙','Formula Wizard','100% on Unit 9.5 questions'],['bug','🐞','Bug Hunter','Clear all saved mistakes'],['fire','🔥','On Fire','Reach a 10-answer streak']];
+function rank(x){return x>=500?'Computing 9 Master':x>=250?'Data Analyst':x>=100?'Network Architect':'Junior Coder'}
+function tday(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function yday(){var d=new Date();d.setDate(d.getDate()-1);return tday(d)}
+function dayStreak(){return(P.last===tday()||P.last===yday())?P.ds:0}
+function touchDay(){var t=tday();if(P.last===t)return;P.ds=(P.last===yday()?P.ds:0)+1;P.last=t;sv('c9p',P)}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;t.style.bottom='calc('+(16+document.querySelectorAll('.toast').length*52)+'px + env(safe-area-inset-bottom,0px))';document.body.appendChild(t);setTimeout(function(){t.remove()},2800)}
+var AX=null;
+function snd(t){if(!P.snd)return;try{AX=AX||new(window.AudioContext||window.webkitAudioContext)();var q={tick:[[660,.05]],ok:[[660,.08],[880,.12]],bad:[[220,.18]],win:[[523,.09],[659,.09],[784,.16]]}[t],at=AX.currentTime;q.forEach(function(s){var o=AX.createOscillator(),g=AX.createGain();o.type=t==='bad'?'sawtooth':'sine';o.frequency.value=s[0];g.gain.setValueAtTime(.06,at);g.gain.exponentialRampToValueAtTime(.001,at+s[1]);o.connect(g);g.connect(AX.destination);o.start(at);o.stop(at+s[1]);at+=s[1]})}catch(e){}}
+function confetti(){var c=document.createElement('div');c.className='conf';var k=['#0ea5e9','#22c55e','#f59e0b','#ef4444','#a855f7'];for(var i=0;i<60;i++){var d=document.createElement('i');d.style.cssText='left:'+Math.random()*100+'%;background:'+k[i%5]+';animation-delay:'+Math.random()*.6+'s;animation-duration:'+(2+Math.random()*1.5)+'s;transform:rotate('+Math.random()*360+'deg)';c.appendChild(d)}document.body.appendChild(c);setTimeout(function(){c.remove()},4200)}
+function addXp(n){var b=rank(P.xp);P.xp+=n;if(S)S.xp+=n;sv('c9p',P);if(rank(P.xp)!==b){toast('⬆️ Rank up: '+rank(P.xp)+'!');snd('win')}}
+function unlock(id){if(P.ach[id])return;P.ach[id]=Date.now();sv('c9p',P);var a=AC.filter(function(x){return x[0]===id})[0];toast('🏅 Achievement unlocked: '+a[2]);snd('win')}
+function vmsg(v){v=v.trim();var low=v.toLowerCase();
+ if(!v)return{ok:false,m:'Pick a nickname to appear on the leaderboard.'};
+ if(v.length<3)return{ok:false,m:'A bit short. Use at least 3 characters.'};
+ if(v.length>16)return{ok:false,m:'Too long. Keep it to 16 characters or fewer.'};
+ if(!/^[A-Za-z0-9_-]+$/.test(v))return{ok:false,m:'Use only letters, numbers, _ or -.'};
+ if(BOTS.some(function(b){return b.n.toLowerCase()===low}))return{ok:false,m:'A rival already has that name. Try another!'};
+ if(/(fuck|shit|bitch|dick|nazi|porn)/.test(low))return{ok:false,m:'Let’s keep it friendly. Choose a different name.'};
+ if(/(dev|py|net|data|code|bit|byte|bot|cyber|pixel)/.test(low))return{ok:true,m:'Ooh, that sounds like a real coder name. Looks great! 😎'};
+ return{ok:true,m:'Looks like a fine name to me! 👍'}}
+function nmv(v,id){var r=vmsg(v),e=document.getElementById(id);e.textContent=r.m;e.className='msg '+(v.trim()?(r.ok?'right':'wrong'):'mut')}
+function saveName(inp,id){var v=document.getElementById(inp).value.trim(),r=vmsg(v);if(!r.ok){nmv(v,id);return}var first=!P.name;P.name=v;sv('c9p',P);pushMe();toast(first?'Welcome aboard, '+v+'! Let’s boot up. 💻':'Nickname saved: '+v);snd('win');render()}
+function welcome(){return '<div class="card"><h2>Welcome, future Computing 9 Master! 👋</h2><p class="mut">What should we call you? Your nickname appears on the leaderboard and, if this page is opened from its shared link, other players can see it.</p><input id="nm" class="inp mono" maxlength="30" placeholder="e.g. Sam_Codes" autocomplete="off" oninput="nmv(this.value,\'nmsg\')" onkeydown="if(event.key===\'Enter\')saveName(\'nm\',\'nmsg\')"><div id="nmsg" class="msg mut">Type a nickname to begin (3–16 letters, numbers, _ or -).</div><button class="btn pri" onclick="saveName(\'nm\',\'nmsg\')">Let’s go</button></div>'}
+var LB={},sync=null,online=null,wr=true;
+function bestPct(){var b=0;R.forEach(function(r){b=Math.max(b,Math.round(r.s/r.t*100))});return b}
+function pushMe(){if(!sync||!P.name)return;try{sync.col.doc(sync.id).set({name:P.name,xp:P.xp,best:bestPct(),runs:R.length,ds:dayStreak(),t:Date.now()}).then(function(){wr=true}).catch(function(){wr=false;var e=document.getElementById('rivals');if(e)e.innerHTML=rivals()})}catch(e){wr=false}}
+(function(){try{if(!window.claude||!window.claude.use)return;
+ Promise.all([claude.use('db'),claude.use('user')]).then(function(r){var db=r[0],u=r[1];if(!db||!u){online=false;return}
+  return u.id().then(function(id){if(!id){online=false;return}
+   sync={id:id,col:db.collection('lb')};online=true;
+   sync.col.onSnapshot(function(sn){LB={};sn.docs.forEach(function(d){var v=d.data();if(v&&d.id!==id&&typeof v.name==='string'&&isFinite(v.xp))LB[d.id]=v});var e=document.getElementById('rivals');if(e)e.innerHTML=rivals()},function(){online=false});
+   pushMe()})}).catch(function(){online=false})}catch(e){}})();
+document.addEventListener('keydown',function(e){if(!S||S.done||!P.name)return;var t=e.target&&e.target.tagName;if(t==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key.toLowerCase(),it=S.items[S.i];
+ if(k.length===1){var j='1234'.indexOf(k);if(j<0)j='abcd'.indexOf(k);if(j>-1){e.preventDefault();if(j<it.perm.length)pick(j)}return}
+ if(e.key==='Enter'){e.preventDefault();if(S.mode==='exam'?it.picked!==null:S.checked)next()}});
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fm(s){return esc(s).replace(/(=[A-Z]+\([^)]*\))/g,'<code>$1</code>').replace(/\b([01]{8})\b/g,'<code>$1</code>').replace(/~([^~]+)~/g,'<code>$1</code>')}
+function ft(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function mk(ids){return ids.map(function(id){return{id:id,perm:shuffle(Q[id].o.map(function(_,i){return i})),picked:null}})}
+function ok(it){return it.picked!==null&&it.perm[it.picked]===Q[it.id].a}
+function wtxt(it){return it.picked===null?'(no answer)':Q[it.id].o[it.perm[it.picked]]}
+function setView(v){if(S&&!S.done&&!confirm_leave())return;stop();S=null;view=v;confirmClr=false;render()}
+function confirm_leave(){return true}
+function stop(){if(tm){clearInterval(tm);tm=null}}
+function nav(){var n=Object.keys(M).length,x=P.xp,th=[0,100,250,500],pv=0,nx=th.filter(function(v){return x<v})[0];th.forEach(function(v){if(x>=v)pv=v});
+ var t=[['tests','Tests'],['results','My Results'],['mistakes','My Mistakes'],['board','🏆 Leaderboard']];
+ document.getElementById('nav').innerHTML=t.map(function(a){return '<button class="'+(view===a[0]?'on':'')+'" onclick="setView(\''+a[0]+'\')">'+a[1]+(a[0]==='mistakes'?'<span class="badge">'+n+'</span>':'')+'</button>'}).join('')+'<button title="Mute / Unmute" aria-label="Mute or unmute sound" onclick="P.snd=!P.snd;sv(\'c9p\',P);snd(\'tick\');nav()">'+(P.snd?'🔊':'🔇')+'</button>';
+ document.getElementById('hud').innerHTML=P.name?'<span>👤 '+esc(P.name)+'</span><span class="rk">'+rank(x)+'</span><span class="mono">⭐ '+x+' XP'+(nx?' / '+nx:'')+'</span><span class="mini"><i style="width:'+(nx?Math.round((x-pv)/(nx-pv)*100):100)+'%"></i></span><span>🔥 '+dayStreak()+'-Day Streak</span>':''}
+function render(){nav();var a=document.getElementById('app');
+ if(!P.name){a.innerHTML=welcome();return}
+ if(S){a.innerHTML=S.done?summary():quiz();return}
+ a.innerHTML=view==='tests'?tests():view==='results'?results():view==='board'?board():mistakes()}
+function board(){var top=R.slice().sort(function(a,b){return b.s/b.t-a.s/a.t||a.secs-b.secs}).slice(0,5);
+ return '<div class="card"><h2>Your nickname</h2><input id="nm2" class="inp mono" maxlength="30" value="'+esc(P.name)+'" oninput="nmv(this.value,\'nmsg2\')"> <button class="btn pri" onclick="saveName(\'nm2\',\'nmsg2\')">Save</button><div id="nmsg2" class="msg mut">Edit your name any time.</div></div>'
+ +'<div class="card"><h2>🥇 Personal Best Hall of Fame</h2>'+(top.length?'<div class="tblw"><table><tr><th>#</th><th>Score</th><th>Time</th><th>Mode</th><th>Date</th></tr>'+top.map(function(r,i){return '<tr><td>'+['🥇','🥈','🥉','4','5'][i]+'</td><td class="mono">'+r.s+'/'+r.t+' ('+Math.round(r.s/r.t*100)+'%)</td><td class="mono">'+ft(r.secs)+'</td><td>'+(r.m==='exam'?'Exam':'Practice')+'</td><td>'+new Date(r.d).toLocaleDateString()+'</td></tr>'}).join('')+'</table></div>':'<p class="mut">Complete a test to set your first record. Higher score first, then faster time.</p>')+'</div>'
+ +'<div class="card"><h2>🏁 Live Race: Classmates & Bot Rivals</h2><div id="rivals">'+rivals()+'</div></div>'}
+function rivals(){var all=BOTS.map(function(b){return{n:b.n,xp:b.xp,b:b.b,k:'🤖'}});
+ Object.keys(LB).forEach(function(k){var v=LB[k];all.push({n:String(v.name).slice(0,16),xp:Math.max(0,Math.min(99999,+v.xp||0)),b:Math.max(0,Math.min(100,+v.best||0)),k:'🟢'})});
+ all.push({n:P.name,xp:P.xp,b:bestPct(),k:'⭐',me:1});
+ all.sort(function(a,b){return b.xp-a.xp||(a.me?1:b.me?-1:0)});
+ var i=0;all.forEach(function(r,j){if(r.me)i=j});var nxt=all[i-1],live=Object.keys(LB).length;
+ var st=online===true?(wr?'🟢 Live: '+live+' other player'+(live===1?'':'s')+' on the board. Send friends this page’s link to race them. Your nickname and XP are visible to everyone who opens it.':'⚠️ You can see the board, but your score could not be saved. Ask the page owner to share it with Contributor access.'):online===false?'⚠️ The shared board could not be reached. Showing bot rivals only.':'Offline mode: the shared board works only when the page is opened from its claude.ai link while signed in. A downloaded HTML file cannot share scores.';
+ return '<p class="mut">'+st+'</p><div class="tblw"><table><tr><th>#</th><th>Name</th><th>Rank</th><th>XP</th><th>Best</th></tr>'+all.map(function(r,j){return '<tr'+(r.me?' style="background:rgba(14,165,233,.16);font-weight:700"':'')+'><td>'+(j+1)+'</td><td class="mono">'+r.k+' '+esc(r.n)+(r.me?' (you)':'')+'</td><td>'+rank(r.xp)+'</td><td class="mono">'+r.xp+'</td><td class="mono">'+(r.b?r.b+'%':'–')+'</td></tr>'}).join('')+'</table></div><p class="mut">🤖 bot · 🟢 live player · ⭐ you. '+(nxt?'Earn '+(nxt.xp-P.xp+1)+' more XP to pass '+esc(nxt.n)+'.':'You are in first place! 👑')+'</p>'}
+function tests(){var F=[['all','All Units',20],['N','Unit 9.2: Networks',10],['S','Unit 9.5: Spreadsheets & Big Data',10]];var n=cfg.f==='all'?20:10;
+ return '<div class="card"><h2>Choose a test</h2><p class="mut">Based on Cambridge Lower Secondary Computing 9 (0860), Units 9.2 and 9.5.</p><h3>Unit</h3><div class="chips">'+F.map(function(f){return '<button class="chip '+(cfg.f===f[0]?'on':'')+'" onclick="cfg.f=\''+f[0]+'\';render()">'+f[1]+' · '+f[2]+' Qs</button>'}).join('')+'</div><h3>Mode</h3><div class="chips"><button class="chip '+(cfg.m==='practice'?'on':'')+'" onclick="cfg.m=\'practice\';render()">Practice Mode (instant check)</button><button class="chip '+(cfg.m==='exam'?'on':'')+'" onclick="cfg.m=\'exam\';render()">Monitoring Exam Mode (timed)</button></div><p class="mut">'+(cfg.m==='exam'?'Timed: 20 minutes. Feedback for every question is shown after you submit.':'No time limit. You see the answer and explanation after every question.')+'</p><button class="btn pri" onclick="start()">Start test</button></div>'}
+function start(){var ids=Q.filter(function(q){return cfg.f==='all'||q.u===cfg.f}).map(function(q){return q.id});begin(shuffle(ids),cfg.m,'test')}
+function begin(ids,mode,kind){S={items:mk(ids),i:0,mode:mode,kind:kind,t0:Date.now(),limit:1200,done:false,checked:false,f:cfg.f,streak:0,best:0,xp:0,cleared:0,life:false};stop();
+ if(mode==='exam'){tm=setInterval(function(){var left=S.limit-(Date.now()-S.t0)/1000;var e=document.getElementById('tm');if(e)e.textContent=ft(left);if(left<=0)finish()},1000)}render()}
+function quiz(){var it=S.items[S.i],q=Q[it.id],n=S.items.length,ex=S.mode==='exam',hid=it.hid||[];
+ var fl=S.streak>0?'<span class="flame'+(S.streak>=3?' g':'')+(S.streak>=10?' g2':'')+'">🔥 '+S.streak+' Streak!</span>':'<span class="mut">🔥 no streak yet</span>';
+ var h='<div class="card"><div class="top"><span>Question '+(S.i+1)+' of '+n+(S.kind==='mistakes'?' · retry':'')+'</span>'+fl+(ex?'<span class="mono" id="tm">'+ft(S.limit-(Date.now()-S.t0)/1000)+'</span>':'')+'</div><div class="prog"><i style="width:'+(S.i/n*100)+'%"></i></div><br><span class="tag">'+UN[q.u]+'</span><h3>'+fm(q.q)+'</h3>';
+ it.perm.forEach(function(p,j){if(hid.indexOf(j)>-1){h+='<button class="opt gone" disabled>Removed by Debug Hint</button>';return}
+  var c='opt';if(S.checked){if(p===q.a)c+=' ok';else if(j===it.picked)c+=' bad'}else if(j===it.picked)c+=' sel';
+  h+='<button class="'+c+'" '+(S.checked?'disabled':'')+' onclick="pick('+j+')"><span class="mono key">'+'ABCD'[j]+'</span> '+fm(q.o[p])+'</button>'});
+ if(S.checked){h+='<div class="exp"><b>'+(ok(it)?'Correct! +10 XP. ':'Not quite. ')+'</b>'+fm(q.e)+(S.kind==='mistakes'&&ok(it)?'<br><b>Removed from My Mistakes (+15 XP).</b>':'')+'</div>'}
+ var last=S.i===n-1,can=ex?it.picked!==null:S.checked;
+ h+='<p><button class="btn pri" '+(can?'':'disabled')+' onclick="next()">'+(last?'Finish':'Next question')+'</button> <button class="btn" '+(S.life||(S.checked&&!ex)?'disabled':'')+' onclick="hint()">🛠️ Debug Hint '+(S.life?'(used)':'(1 left)')+'</button></p><p class="mut">Keys: 1–4 or A–D to answer, Enter for next.</p></div>';return h}
+function hint(){var it=S.items[S.i];if(S.life||(S.checked&&S.mode!=='exam'))return;var w=[];it.perm.forEach(function(p,j){if(p!==Q[it.id].a)w.push(j)});it.hid=shuffle(w).slice(0,2);if(it.hid.indexOf(it.picked)>-1)it.picked=null;S.life=true;snd('tick');render()}
+function grade(it){if(it.g)return;it.g=true;var g=ok(it),id=it.id;
+ if(g){S.streak++;S.best=Math.max(S.best,S.streak);addXp(10);
+  if([3,5,10].indexOf(S.streak)>-1){addXp(5);toast('🔥 '+S.streak+' streak! +5 bonus XP');if(S.streak===10)unlock('fire')}
+  if(S.kind==='mistakes'&&M[id]){delete M[id];addXp(15);S.cleared++;if(!Object.keys(M).length)unlock('bug')}}
+ else{S.streak=0;M[id]={w:wtxt(it)}}
+ sv('c9m2',M)}
+function pick(j){var it=S.items[S.i];if(S.checked||(it.hid||[]).indexOf(j)>-1)return;it.picked=j;
+ if(S.mode!=='exam'){S.checked=true;grade(it);snd(ok(it)?'ok':'bad')}else snd('tick');render()}
+function next(){var it=S.items[S.i];if(S.mode==='exam')grade(it);snd('tick');if(S.i<S.items.length-1){S.i++;S.checked=false;render()}else finish()}
+function finish(){if(!S||S.done)return;stop();S.items.forEach(grade);var secs=Math.min((Date.now()-S.t0)/1000,S.limit),tp={N:[0,0],S:[0,0]},sc=0,n=S.items.length;
+ S.items.forEach(function(it){var u=Q[it.id].u;tp[u][1]++;if(ok(it)){tp[u][0]++;sc++}});
+ S.sc=sc;S.tp=tp;S.secs=secs;S.done=true;touchDay();
+ if(S.kind==='test'){R.unshift({d:Date.now(),m:S.mode,f:S.f,s:sc,t:n,secs:secs,tp:tp,xp:S.xp});R=R.slice(0,50);sv('c9r2',R);unlock('boot');if(tp.N[1]>=10&&tp.N[0]===tp.N[1])unlock('zpl');if(tp.S[1]>=10&&tp.S[0]===tp.S[1])unlock('fw')}
+ sv('c9p',P);pushMe();if(sc/n>=.8){confetti();snd('win')}render()}
+function bars(tp){return ['N','S'].map(function(u){var c=tp[u][0],t=tp[u][1],p=t?Math.round(c/t*100):0;return '<div class="row"><b>'+UN[u]+'</b><div class="prog"><i style="width:'+p+'%;background:'+(p>=70?'var(--ok)':p>=40?'var(--acb)':'var(--bad)')+'"></i></div><span class="mono">'+(t?p+'% ('+c+'/'+t+')':'no data')+'</span></div>'}).join('')}
+function summary(){var n=S.items.length,p=Math.round(S.sc/n*100),nm=esc(P.name),g=p>=90?'Outstanding, '+nm+'!':p>=70?'Nice work, '+nm+'!':p>=40?'Good effort, '+nm+'. Review your mistakes and go again.':'Keep going, '+nm+'. Every bug you fix makes you stronger.';return '<div class="card"><h3>'+g+'</h3><span class="mono">+'+S.xp+' XP</span> · best streak 🔥 '+S.best+(S.cleared?' · mistakes cleared: '+S.cleared:'')+'</div>'+summary0()+review()}function review(){return S.items.map(function(it){var q=Q[it.id],g=ok(it);return '<div class="card"><span class="tag">'+UN[q.u]+'</span> <b class="'+(g?'right':'wrong')+'">'+(g?'✓ Correct':'✗ Incorrect')+'</b><h3>'+fm(q.q)+'</h3>'+(g?'':'<div class="wrong">Your answer: '+fm(wtxt(it))+'</div>')+'<div class="right">Correct answer: '+fm(q.o[q.a])+'</div><div class="exp">'+fm(q.e)+'</div></div>'}).join('')}function summary0(){var n=S.items.length,p=Math.round(S.sc/n*100);
+ return '<div class="card"><h2>'+(S.kind==='mistakes'?'Mistakes practice':'Test')+' complete</h2><div class="big mono">'+S.sc+' / '+n+' · '+p+'%</div><p class="mut">Time taken: <span class="mono">'+ft(S.secs)+'</span></p>'+bars(S.tp)+'<p class="mut">'+(p>=70?'Strong result.':'Review the explanations in My Mistakes to improve.')+' Wrong answers have been saved to My Mistakes.</p><button class="btn pri" onclick="S=null;view=\'mistakes\';render()">Review my mistakes</button> <button class="btn" onclick="S=null;view=\'tests\';render()">Back to tests</button></div>'}
+function results(){return ach()+results0()}function ach(){return '<div class="card"><h2>Achievements</h2><div class="ach">'+AC.map(function(a){var u=P.ach[a[0]];return '<div class="'+(u?'on':'off')+'"><span style="font-size:1.6rem">'+a[1]+'</span><b>'+a[2]+'</b>'+a[3]+'</div>'}).join('')+'</div></div>'}function results0(){var tp={N:[0,0],S:[0,0]};R.forEach(function(r){['N','S'].forEach(function(u){tp[u][0]+=r.tp[u][0];tp[u][1]+=r.tp[u][1]})});
+ var h='<div class="card"><h2>Topic accuracy (all attempts)</h2>'+bars(tp)+'</div><div class="card"><h2>Past attempts</h2>';
+ if(!R.length)h+='<p class="mut">No attempts yet. Take a test to see your results here.</p>';
+ else h+='<div class="tblw"><table><tr><th>Date</th><th>Test</th><th>Mode</th><th>Score</th><th>%</th><th>Time</th></tr>'+R.map(function(r){return '<tr><td>'+new Date(r.d).toLocaleString()+'</td><td>'+(r.f==='all'?'Mixed':r.f==='N'?'Networks':'Spreadsheets')+'</td><td>'+(r.m==='exam'?'Exam':'Practice')+'</td><td class="mono">'+r.s+'/'+r.t+'</td><td class="mono">'+Math.round(r.s/r.t*100)+'%</td><td class="mono">'+ft(r.secs)+'</td></tr>'}).join('')+'</table></div>';
+ return h+'</div><button class="btn dng" onclick="clr()">'+(confirmClr?'Click again to confirm: delete all results and mistakes':'Clear History')+'</button>'}
+function clr(){if(!confirmClr){confirmClr=true;render();return}R=[];M={};sv('c9r2',R);sv('c9m2',M);confirmClr=false;render()}
+function mistakes(){var ids=Object.keys(M).map(Number);
+ if(!ids.length)return '<div class="card"><h2>My Mistakes</h2><p class="mut">Nothing here yet. Questions you answer wrongly are saved automatically.</p></div>';
+ return '<div class="card"><h2>My Mistakes ('+ids.length+')</h2><p class="mut">Answer a question correctly in practice mode to remove it from this list.</p><button class="btn pri" onclick="begin(shuffle(Object.keys(M).map(Number)),\'practice\',\'mistakes\')">Retry My Mistakes</button></div>'+ids.map(function(id){var q=Q[id];return '<div class="card"><span class="tag">'+UN[q.u]+'</span><h3>'+fm(q.q)+'</h3><div class="wrong">✗ Your answer: '+fm(M[id].w)+'</div><div class="right">✓ Correct answer: '+fm(q.o[q.a])+'</div><div class="exp">'+fm(q.e)+'</div></div>'}).join('')}
+Object.keys(M).forEach(function(k){if(!Q[k])delete M[k]});
+render();
+</script></body></html>
